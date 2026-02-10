@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HRF</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-title">Hardware Readiness Framework</div>
+    <div class="site-header-byline">by Yana Sourcing</div>
+  </header>
+  <div class="site-body">
+    <nav class="sidebar">
+      <ul class="nav-root"><li><a href="/index.html">Hardware Readiness Framework (HRF)</a></li><li><a href="/language.html">Language</a></li><li><span class="nav-folder">Models</span><ul><li><a href="/models/failure-taxonomy.html">Failure Taxonomy</a></li><li><a href="/models/readiness-model.html">Readiness Model</a></li></ul></li><li><span class="nav-folder">Modules</span><ul><li><a href="/modules/opendfm/index.html" class="active">OpenDFM</a></li><li><span class="nav-folder">Failure Patterns</span><ul><li><a href="/modules/opendfm/failure-patterns/nominal-geometry.html">Failure Pattern: Nominal Geometry Assumption</a></li></ul></li></ul></li><li><a href="/scope.html">Scope and Non-Scope</a></li></ul>
+    </nav>
+    <main class="content"><h1>OpenDFM</h1>
+<p>OpenDFM is a diagnostic module within the Hardware Readiness Framework (HRF).</p>
+<p>It exists to test a specific class of readiness failure:
+<strong>the assumption that a design which looks manufacturable will behave as intended when built.</strong></p>
+<p>OpenDFM does not attempt to optimize designs.
+It does not prescribe manufacturing methods.
+It does not replace engineering judgment.</p>
+<p>Its role is narrower.</p>
+<p>OpenDFM exposes where design intent silently diverges from physical and manufacturing reality
+<em>before</em> those assumptions are locked into suppliers, tooling, or contracts.</p>
+<hr>
+<h2>Why OpenDFM Exists</h2>
+<p>In many hardware programs, “DFM” is treated as a late-stage checklist:</p>
+<ul>
+<li>after the design is largely frozen</li>
+<li>after supplier conversations have already shaped constraints</li>
+<li>after timelines depend on optimistic interpretations</li>
+</ul>
+<p>At that point, DFM becomes corrective rather than diagnostic.</p>
+<p>OpenDFM exists upstream of that moment.</p>
+<p>It is designed to surface:</p>
+<ul>
+<li>hidden coupling between geometry, tolerance, and process</li>
+<li>assumptions embedded in drawings that only exist in abstraction</li>
+<li>manufacturability risks that cannot be negotiated away later</li>
+</ul>
+<hr>
+<h2>Relationship to HRF</h2>
+<p>HRF defines <strong>readiness</strong> at the decision level.</p>
+<p>OpenDFM is one way of interrogating that readiness.</p>
+<p>Specifically, OpenDFM operates at the boundary between:</p>
+<ul>
+<li><strong>design intent</strong> (what the system is expected to do)</li>
+<li><strong>physical behavior</strong> (what will actually happen when built)</li>
+</ul>
+<p>OpenDFM does not stand alone.
+Its outputs only have meaning when interpreted through HRF’s language, models, and failure taxonomy.</p>
+<hr>
+<h2>What OpenDFM Is Not</h2>
+<p>OpenDFM is not:</p>
+<ul>
+<li>a comprehensive DFM guide</li>
+<li>a library of best practices</li>
+<li>a substitute for manufacturing experience</li>
+<li>a guarantee of successful production</li>
+</ul>
+<p>It is a probe, not a solution.</p>
+<p>Its value comes from <em>what it reveals</em>, not from what it resolves.</p>
+<hr>
+<h2>What Comes Next</h2>
+<p>OpenDFM will be expanded into:</p>
+<ul>
+<li>explicit failure patterns</li>
+<li>structured questions</li>
+<li>decision-time diagnostics</li>
+</ul>
+<p>Only after HRF’s readiness concepts are understood.</p>
+<p>Until then, OpenDFM should be read as an example:
+a concrete module that demonstrates how readiness can be tested,
+without collapsing the framework into a tool.</p>
+</main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-line">Hardware Readiness Framework · Maintained by <a href="https://yanasourcing.com">Yana Sourcing</a></div>
+      <div class="site-footer-optional">Commercial implementation: <a href="https://platform.yanasourcing.com">Yana Sourcing Platform</a></div>
+    </div>
+  </footer>
+</body>
+</html>

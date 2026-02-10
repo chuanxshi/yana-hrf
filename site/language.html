@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HRF</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-title">Hardware Readiness Framework</div>
+    <div class="site-header-byline">by Yana Sourcing</div>
+  </header>
+  <div class="site-body">
+    <nav class="sidebar">
+      <ul class="nav-root"><li><a href="/index.html">Hardware Readiness Framework (HRF)</a></li><li><a href="/language.html" class="active">Language</a></li><li><span class="nav-folder">Models</span><ul><li><a href="/models/failure-taxonomy.html">Failure Taxonomy</a></li><li><a href="/models/readiness-model.html">Readiness Model</a></li></ul></li><li><span class="nav-folder">Modules</span><ul><li><a href="/modules/opendfm/index.html">OpenDFM</a></li><li><span class="nav-folder">Failure Patterns</span><ul><li><a href="/modules/opendfm/failure-patterns/nominal-geometry.html">Failure Pattern: Nominal Geometry Assumption</a></li></ul></li></ul></li><li><a href="/scope.html">Scope and Non-Scope</a></li></ul>
+    </nav>
+    <main class="content"><h1>Language</h1>
+<p>HRF freezes a small set of terms to prevent ambiguity at decision time.
+These terms are operational, not academic.</p>
+<h2>Readiness</h2>
+<p>The degree to which a decision can be made <strong>without relying on unvalidated assumptions</strong>.</p>
+<p>Readiness is not confidence.
+Readiness is not completeness.
+Readiness is the absence of hidden dependency on future clarification.</p>
+<h2>Decision</h2>
+<p>A commitment that constrains future options.</p>
+<p>In HRF, a decision is defined by what it removes from consideration,
+not by what it selects.</p>
+<h2>Design Intent</h2>
+<p>What the system is expected to do, under assumed conditions.</p>
+<p>Design intent is always abstract.
+It only becomes real when confronted with physical behavior.</p>
+<h2>Physical Behavior</h2>
+<p>How a system actually responds to load, tolerance, environment, and time.</p>
+<p>Physical behavior is not an error term.
+It is the ground truth.</p>
+<h2>Translation Gap</h2>
+<p>The mismatch between design intent and physical behavior
+caused by abstraction, simplification, or assumption.</p>
+<p>Most downstream failures originate here.</p>
+<h2>Failure Injection Point</h2>
+<p>The moment a decision introduces a failure mode that cannot be removed later
+without disproportionate cost.</p>
+<p>HRF focuses on identifying these points early.</p>
+</main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-line">Hardware Readiness Framework · Maintained by <a href="https://yanasourcing.com">Yana Sourcing</a></div>
+      <div class="site-footer-optional">Commercial implementation: <a href="https://platform.yanasourcing.com">Yana Sourcing Platform</a></div>
+    </div>
+  </footer>
+</body>
+</html>

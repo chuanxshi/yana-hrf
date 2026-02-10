@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HRF</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-title">Hardware Readiness Framework</div>
+    <div class="site-header-byline">by Yana Sourcing</div>
+  </header>
+  <div class="site-body">
+    <nav class="sidebar">
+      <ul class="nav-root"><li><a href="/index.html">Hardware Readiness Framework (HRF)</a></li><li><a href="/language.html">Language</a></li><li><span class="nav-folder">Models</span><ul><li><a href="/models/failure-taxonomy.html">Failure Taxonomy</a></li><li><a href="/models/readiness-model.html">Readiness Model</a></li></ul></li><li><span class="nav-folder">Modules</span><ul><li><a href="/modules/opendfm/index.html">OpenDFM</a></li><li><span class="nav-folder">Failure Patterns</span><ul><li><a href="/modules/opendfm/failure-patterns/nominal-geometry.html" class="active">Failure Pattern: Nominal Geometry Assumption</a></li></ul></li></ul></li><li><a href="/scope.html">Scope and Non-Scope</a></li></ul>
+    </nav>
+    <main class="content"><h1>Failure Pattern: Nominal Geometry Assumption</h1>
+<h2>Pattern Description</h2>
+<p>The Nominal Geometry Assumption occurs when a design treats idealized geometry
+as a sufficient proxy for physical reality.</p>
+<p>In this pattern, dimensions, alignments, and interfaces are evaluated primarily
+in their nominal state, while variation introduced by manufacturing processes,
+assembly sequence, and load is deferred or ignored.</p>
+<p>The assumption is not that variation does not exist,
+but that it will remain small enough to be irrelevant.</p>
+<p>This assumption is often implicit.
+Once locked in, it becomes difficult to surface or challenge.</p>
+<hr>
+<h2>Where This Pattern Appears</h2>
+<p>This failure pattern is typically injected at decision time, before:</p>
+<ul>
+<li>tolerance stacks are explicitly analyzed</li>
+<li>manufacturing process capability is known</li>
+<li>assembly sequence is constrained</li>
+<li>validation fixtures or measurement strategies exist</li>
+</ul>
+<p>It often enters the system when designs are declared “ready”
+based on visual completeness rather than behavioral certainty.</p>
+<hr>
+<h2>Why the Pattern Is Invisible</h2>
+<p>The Nominal Geometry Assumption persists even in experienced teams because:</p>
+<ul>
+<li>CAD environments default to ideal geometry</li>
+<li>simulations often rely on simplified or averaged inputs</li>
+<li>drawings appear complete and internally consistent</li>
+<li>early prototypes are interpreted as confirmation rather than probes</li>
+</ul>
+<p>These factors create a false sense of readiness.
+Confidence increases, while actual exposure to variation does not.</p>
+<hr>
+<h2>What This Pattern Breaks Downstream</h2>
+<p>When this assumption is wrong, failures typically surface as:</p>
+<ul>
+<li>inconsistent fit or alignment</li>
+<li>uneven load distribution</li>
+<li>sensitivity to assembly order</li>
+<li>reduced repeatability across builds</li>
+<li>late-stage negotiation with suppliers over “acceptable” deviation</li>
+</ul>
+<p>At this point, correction is no longer a design decision.
+It becomes a cost, schedule, or quality dispute.</p>
+<hr>
+<h2>HRF Mapping</h2>
+<p>Within the Hardware Readiness Framework, this pattern maps to:</p>
+<ul>
+<li><p><strong>Translation Gap</strong><br>Nominal geometry describes intent, not behavior.</p>
+</li>
+<li><p><strong>Failure Injection Point</strong><br>The decision to freeze geometry without validating variance.</p>
+</li>
+<li><p><strong>Readiness vs Confidence</strong><br>Visual completeness increases confidence without increasing readiness.</p>
+</li>
+</ul>
+<p>OpenDFM exists to surface this pattern before commitment,
+not to resolve it after the fact.</p>
+<hr>
+<h2>Diagnostic Questions</h2>
+<p>These questions are not checklists.
+They are probes intended to expose hidden assumptions.</p>
+<ol>
+<li>What must be true for nominal geometry to be a safe assumption in this system?</li>
+<li>Which variations are implicitly assumed to be negligible, and why?</li>
+<li>At what point would this assumption become impossible to reverse?</li>
+<li>How would failure manifest if this assumption were wrong?</li>
+<li>Who would bear the cost of discovering that failure?</li>
+</ol>
+<p>OpenDFM does not answer these questions.
+It exists to ensure they are asked before decisions are locked in.</p>
+</main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-line">Hardware Readiness Framework · Maintained by <a href="https://yanasourcing.com">Yana Sourcing</a></div>
+      <div class="site-footer-optional">Commercial implementation: <a href="https://platform.yanasourcing.com">Yana Sourcing Platform</a></div>
+    </div>
+  </footer>
+</body>
+</html>

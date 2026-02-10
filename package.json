@@ -1,0 +1,11 @@
+{
+  "name": "hrf",
+  "private": true,
+  "scripts": {
+    "build": "node site/build.js",
+    "serve": "node site/serve.js"
+  },
+  "dependencies": {
+    "marked": "^15.0.4"
+  }
+}
