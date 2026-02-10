@@ -4,7 +4,12 @@ const { marked } = require("marked");
 
 const CONTENT_DIR = path.join(__dirname, "..", "content");
 const OUT_DIR = path.join(__dirname);
-const BASE_PATH = (process.env.BASE_PATH || "").replace(/\/$/, "");
+
+function relativeFrom(currentSlug, targetHref) {
+  const targetPath = targetHref.replace(/^\//, "");
+  const depth = currentSlug ? currentSlug.split("/").length : 0;
+  return (depth ? "../".repeat(depth) : "") + targetPath;
+}
 
 function getTitle(md) {
   const match = md.match(/^#\s+(.+)$/m);
@@ -93,17 +98,18 @@ function buildNavTree(files, titles) {
   return tree;
 }
 
-function renderNav(nodes, currentSlug, depth = 0, basePath = "") {
+function renderNav(nodes, currentSlug, depth = 0, currentSlugForRelative) {
   if (!nodes || nodes.length === 0) return "";
+  const slugForRelative = currentSlugForRelative !== undefined ? currentSlugForRelative : currentSlug;
   const ul = nodes
     .map((n) => {
       const href = n.href;
       const active =
         (currentSlug === "" && href === "/index.html") ||
         (currentSlug && (href === "/" + currentSlug + ".html" || href === "/" + currentSlug + "/index.html"));
-      const fullHref = basePath + href;
-      const link = href ? `<a href="${fullHref}"${active ? ' class="active"' : ""}>${escapeHtml(n.name)}</a>` : `<span class="nav-folder">${escapeHtml(n.name)}</span>`;
-      const children = n.children ? renderNav(n.children, currentSlug, depth + 1, basePath) : "";
+      const fullHref = href ? relativeFrom(slugForRelative, href) : "";
+      const link = href ? `<a href="${escapeHtml(fullHref)}"${active ? ' class="active"' : ""}>${escapeHtml(n.name)}</a>` : `<span class="nav-folder">${escapeHtml(n.name)}</span>`;
+      const children = n.children ? renderNav(n.children, currentSlug, depth + 1, slugForRelative) : "";
       return `<li>${link}${children ? `<ul>${children}</ul>` : ""}</li>`;
     })
     .join("");
@@ -118,15 +124,16 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-function layout(navTree, currentSlug, body, basePath = "") {
-  const styleHref = basePath ? basePath + "/styles.css" : "/styles.css";
+function layout(navTree, currentSlug, body) {
+  const depth = currentSlug ? currentSlug.split("/").length : 0;
+  const styleHref = depth ? "../".repeat(depth) + "styles.css" : "styles.css";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HRF</title>
-  <link rel="stylesheet" href="${styleHref}">
+  <link rel="stylesheet" href="${escapeHtml(styleHref)}">
 </head>
 <body>
   <header class="site-header">
@@ -135,7 +142,7 @@ function layout(navTree, currentSlug, body, basePath = "") {
   </header>
   <div class="site-body">
     <nav class="sidebar">
-      <ul class="nav-root">${renderNav(navTree, currentSlug, 0, basePath)}</ul>
+      <ul class="nav-root">${renderNav(navTree, currentSlug, 0)}</ul>
     </nav>
     <main class="content">${body}</main>
   </div>
@@ -176,7 +183,7 @@ function main() {
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
 
     const currentSlug = slug;
-    const html = layout(navTree, currentSlug, body, BASE_PATH);
+    const html = layout(navTree, currentSlug, body);
     fs.writeFileSync(outPath, html, "utf8");
   }
 
