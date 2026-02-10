@@ -4,6 +4,7 @@ const { marked } = require("marked");
 
 const CONTENT_DIR = path.join(__dirname, "..", "content");
 const OUT_DIR = path.join(__dirname);
+const BASE_PATH = (process.env.BASE_PATH || "").replace(/\/$/, "");
 
 function getTitle(md) {
   const match = md.match(/^#\s+(.+)$/m);
@@ -92,7 +93,7 @@ function buildNavTree(files, titles) {
   return tree;
 }
 
-function renderNav(nodes, currentSlug, depth = 0) {
+function renderNav(nodes, currentSlug, depth = 0, basePath = "") {
   if (!nodes || nodes.length === 0) return "";
   const ul = nodes
     .map((n) => {
@@ -100,8 +101,9 @@ function renderNav(nodes, currentSlug, depth = 0) {
       const active =
         (currentSlug === "" && href === "/index.html") ||
         (currentSlug && (href === "/" + currentSlug + ".html" || href === "/" + currentSlug + "/index.html"));
-      const link = href ? `<a href="${href}"${active ? ' class="active"' : ""}>${escapeHtml(n.name)}</a>` : `<span class="nav-folder">${escapeHtml(n.name)}</span>`;
-      const children = n.children ? renderNav(n.children, currentSlug, depth + 1) : "";
+      const fullHref = basePath + href;
+      const link = href ? `<a href="${fullHref}"${active ? ' class="active"' : ""}>${escapeHtml(n.name)}</a>` : `<span class="nav-folder">${escapeHtml(n.name)}</span>`;
+      const children = n.children ? renderNav(n.children, currentSlug, depth + 1, basePath) : "";
       return `<li>${link}${children ? `<ul>${children}</ul>` : ""}</li>`;
     })
     .join("");
@@ -116,14 +118,15 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-function layout(navTree, currentSlug, body) {
+function layout(navTree, currentSlug, body, basePath = "") {
+  const styleHref = basePath ? basePath + "/styles.css" : "/styles.css";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HRF</title>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="${styleHref}">
 </head>
 <body>
   <header class="site-header">
@@ -132,7 +135,7 @@ function layout(navTree, currentSlug, body) {
   </header>
   <div class="site-body">
     <nav class="sidebar">
-      <ul class="nav-root">${renderNav(navTree, currentSlug)}</ul>
+      <ul class="nav-root">${renderNav(navTree, currentSlug, 0, basePath)}</ul>
     </nav>
     <main class="content">${body}</main>
   </div>
@@ -173,7 +176,7 @@ function main() {
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
 
     const currentSlug = slug;
-    const html = layout(navTree, currentSlug, body);
+    const html = layout(navTree, currentSlug, body, BASE_PATH);
     fs.writeFileSync(outPath, html, "utf8");
   }
 
